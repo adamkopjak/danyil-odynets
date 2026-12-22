@@ -1,6 +1,9 @@
+import { useEffect } from 'react'
 import en from './content/en'
 import de from './content/de'
+import { startScroll } from './scroll'
 import useStops from './useStops'
+import Air from './air/Air'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Clock from './components/Clock'
@@ -15,10 +18,12 @@ const COPY = { en, de }
 
 export default function App({ lang }) {
   const t = COPY[lang] || en
+  useEffect(startScroll, [])
   useStops()
 
   return (
     <>
+      <Air />
       <a className="skip" href="#main">{t.skip}</a>
       <Header t={t} />
       <main id="main">
@@ -31,12 +36,6 @@ export default function App({ lang }) {
         <Partner t={t} />
         <Contact t={t} />
       </main>
-      <footer className="footer">
-        <p>© 2026 Danyil Odynets</p>
-        <p>{t.footer.study}</p>
-        <p>{t.footer.photo}</p>
-        <a href="#top">{t.footer.top}</a>
-      </footer>
     </>
   )
 }

@@ -16,8 +16,8 @@ export default function Partner({ t }) {
   }
 
   return (
-    <section className="partner" id="partner" data-stop>
-      <div className="partner-try">
+    <section className="partner" id="partner" data-stop data-air="white 0, yellow .4, yellow 1" data-wind=".8">
+      <div className="partner-try" data-quiet>
         <h2>{p.heading}</h2>
         <p className="lead">{p.text}</p>
         <label className="partner-label" htmlFor="company-name">{p.inputLabel}</label>
@@ -42,7 +42,7 @@ export default function Partner({ t }) {
 
       <div className="partner-suit"><Suit name={name} logo={logo} slot={p.slot} label={p.suit} /></div>
 
-      <div className="partner-get">
+      <div className="partner-get" data-quiet>
         <h3>{p.getHeading}</h3>
         <ul>{p.get.map((item) => <li key={item}>{item}</li>)}</ul>
         <p>{p.budget}</p>

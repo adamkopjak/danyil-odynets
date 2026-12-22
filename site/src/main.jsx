@@ -1,7 +1,5 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource/special-gothic-condensed-one/index.css'
-import '@fontsource-variable/special-gothic/wght.css'
 import './styles.css'
 import App from './App.jsx'
 

@@ -9,6 +9,7 @@ import nice2025 from '../photos/nice-2025.webp'
 import klagenfurt2026 from '../photos/klagenfurt-2026.webp'
 import kalmar2026 from '../photos/kalmar-2026.webp'
 import almere2026 from '../photos/almere-2026.webp'
+import salou2026 from '../photos/salou-2026.webp'
 
 export const toSeconds = (t) => t.split(':').reduce((sum, part) => sum * 60 + Number(part), 0)
 
@@ -34,7 +35,7 @@ export const RESULTS = [
   { id: 'almere2026', year: 2026, distance: 'full', time: '8:09:02', best: true, img: almere2026 },
   { id: 'kalmar2026', year: 2026, distance: 'full', time: '8:20:45', img: kalmar2026 },
   { id: 'klagenfurt2026', year: 2026, distance: 'full', time: '8:24:19', img: klagenfurt2026 },
-  { id: 'salou2026', year: 2026, distance: 'half', time: '3:56:30' },
+  { id: 'salou2026', year: 2026, distance: 'half', time: '3:56:30', img: salou2026 },
   { id: 'duathlon2026', year: 2026, distance: 'duathlon' },
   { id: 'nice2025', year: 2025, distance: 'full', time: '9:09:42', img: nice2025, win: true },
   { id: 'frankfurt2025', year: 2025, distance: 'full', time: '8:34:49', img: frankfurt2025, win: true },

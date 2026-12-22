@@ -1,15 +1,16 @@
 import { useEffect } from 'react'
+import { glideTo } from './scroll'
 
-// Lets someone present the page like slides: arrow keys step from stop to stop.
+// Lets someone present the page like slides: arrow keys glide from stop to stop.
 // Presentation clickers send Page Up/Down, so those join in while the browser is full screen.
+// data-stop is one stop at the top of a section. data-stops="0,.5,1" are several along a pinned section.
 function stops() {
   const list = []
-  document.querySelectorAll('[data-stop], [data-steps]').forEach((el) => {
+  document.querySelectorAll('[data-stop], [data-stops]').forEach((el) => {
     const top = el.getBoundingClientRect().top + window.scrollY
-    if (!el.dataset.steps) { list.push(top); return }
-    const last = Number(el.dataset.steps) - 1
-    const travel = el.offsetHeight - window.innerHeight
-    for (let i = 0; i <= last; i += 1) list.push(top + (i / last) * travel)
+    if (!el.dataset.stops) { list.push(top); return }
+    const travel = el.offsetHeight - el.firstElementChild.offsetHeight // the pinned screen inside it
+    el.dataset.stops.split(',').forEach((share) => list.push(top + Number(share) * travel))
   })
   const end = document.documentElement.scrollHeight - window.innerHeight
   return list.map((y) => Math.min(Math.round(y), end)).sort((a, b) => a - b)
@@ -33,11 +34,10 @@ export default function useStops() {
       document.documentElement.classList.add('is-presenting') // keeps the menu bar out of the way
       target = to
       clearTimeout(reset)
-      reset = setTimeout(() => { target = null }, 900)
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      window.scrollTo({ top: to, behavior: calm ? 'auto' : 'smooth' })
+      reset = setTimeout(() => { target = null }, 1600)
+      glideTo(to)
     }
-    const stopPresenting = () => document.documentElement.classList.remove('is-presenting')
+    const stopPresenting = () => { document.documentElement.classList.remove('is-presenting'); target = null }
     window.addEventListener('keydown', onKey)
     window.addEventListener('wheel', stopPresenting, { passive: true })
     window.addEventListener('touchstart', stopPresenting, { passive: true })

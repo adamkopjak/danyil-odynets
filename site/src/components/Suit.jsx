@@ -12,23 +12,36 @@ const PANELS = [
   'M432 232 C404 318 374 400 378 478 C382 552 410 616 416 690 C419 740 416 790 410 829 C420 827 429 825 436 822 C444 772 446 712 440 652 C432 592 406 536 402 474 C398 402 422 322 432 232 Z',
 ]
 
-const DISPLAY = '"Special Gothic Condensed One"'
+const DISPLAY = 'Flow'
 let canvas
 function textWidth(text) {
   canvas ||= document.createElement('canvas').getContext('2d')
-  canvas.font = `100px ${DISPLAY}`
+  canvas.font = `600 100px ${DISPLAY}`
   return canvas.measureText(text).width / 100
 }
 const fit = (text, width, max) => Math.min(max, width / Math.max(textWidth(text), 0.1))
 
+// Long company names go on two lines, split where both lines stay as large as possible.
+function setName(text, width, max) {
+  const one = { rows: [text], size: fit(text, width, max) }
+  const words = text.split(/\s+/)
+  if (words.length < 2 || one.size > max * 0.55) return one
+  const two = words.slice(1).map((_, i) => {
+    const rows = [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]
+    return { rows, size: Math.min(...rows.map((row) => fit(row, width, max * 0.55))) }
+  }).sort((a, b) => b.size - a.size)[0]
+  return two.size > one.size ? two : one
+}
+const baseline = ({ rows, size }, middle, i) => middle + (i - (rows.length - 1) / 2) * size * 1.06 + size * 0.355
+
 export default function Suit({ name, logo, slot, label }) {
   const [, redraw] = useState(0)
-  useEffect(() => { document.fonts?.load(`100px ${DISPLAY}`).then(() => redraw(1)) }, [])
+  useEffect(() => { document.fonts?.load(`600 100px ${DISPLAY}`).then(() => redraw(1)) }, [])
 
   const printed = name.trim()
   const text = printed || slot
-  const size = fit(text, printed ? 146 : 132, printed ? 58 : 36)
-  const small = fit(text, 72, 26)
+  const belly = setName(text, printed ? 146 : 132, printed ? 58 : 36)
+  const thigh = setName(text, 74, 26)
 
   return (
     <svg className="suit" viewBox="48 40 504 806" role="img" aria-label={printed ? `${label}: ${printed}` : label}>
@@ -87,9 +100,9 @@ export default function Suit({ name, logo, slot, label }) {
       <path d="M300 118 V268" stroke="#000" strokeOpacity=".45" strokeWidth="2.2" />
       <rect x="296" y="120" width="8" height="18" rx="3" fill="#6d7078" />
 
-      <g fontFamily={DISPLAY} textAnchor="middle">
-        <text x="300" y="332" fontSize="60">ODYNETS</text>
-        <text x="300" y="384" fontSize="60">UKR</text>
+      <g fontFamily={DISPLAY} fontWeight="600" letterSpacing="-.02em" textAnchor="middle">
+        <text x="300" y="326" fontSize="37">ODYNETS</text>
+        <text x="300" y="372" fontSize="37">UKR</text>
 
         {logo ? (
           <>
@@ -99,9 +112,9 @@ export default function Suit({ name, logo, slot, label }) {
           </>
         ) : (
           <>
-            {!printed && <rect x="220" y="402" width="160" height="60" fill="#fff" fillOpacity=".75" stroke="#000" strokeWidth="2" strokeDasharray="8 6" />}
-            <text x="300" y={433 + size * 0.355} fontSize={size}>{text}</text>
-            {printed && <text x="367" y={726 + small * 0.355} fontSize={small} fill="#FFD000" transform="rotate(-4 367 726)">{text}</text>}
+            {!printed && <rect x="222" y="404" width="156" height="56" rx="28" fill="#fff" fillOpacity=".8" stroke="#000" strokeWidth="2" strokeLinecap="round" strokeDasharray="7 7" />}
+            {belly.rows.map((row, i) => <text key={i} x="300" y={baseline(belly, 433, i)} fontSize={belly.size}>{row}</text>)}
+            {printed && <g fill="#FFD000" transform="rotate(-4 367 726)">{thigh.rows.map((row, i) => <text key={i} x="367" y={baseline(thigh, 726, i)} fontSize={thigh.size}>{row}</text>)}</g>}
           </>
         )}
       </g>

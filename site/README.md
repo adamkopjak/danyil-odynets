@@ -27,16 +27,32 @@ Every push to `main` goes live through Vercel.
 | Photos | `src/photos/` (WebP, race photos are 4:5) |
 | Page titles, descriptions, link previews | `index.html`, `de/index.html`, `public/share.jpg`, `public/share-de.jpg` |
 | Look | `src/styles.css`, colours at the top |
+| Background | `data-air`, `data-wind` and `data-quiet` on the sections, explained in `src/air/air.js` |
 
 ### After a new race
 
 1. Add it to the top of `RESULTS` in `src/content/races.js`, and to `rows` in both language files.
-2. If it is a new personal best, add it to `BESTS` too, and to `clock.steps` in both language files. The race clock and the time scale pick it up by themselves. Update `hero.time`, `hero.timeNote` and the share images.
+2. If it is a new personal best, add it to `BESTS` too, and to `clock.steps` in both language files. The race clock and the time line pick it up by themselves. Update `hero.time`, `hero.timeNote` and the share images.
+
+### After changing the opening photo
+
+The lines behind him are the airflow around his outline. Replace `src/photos/danyil-medal.webp` with a cut-out on a transparent background, then let `tools/airflow.py` work out the flow again (the commands are at the top of that file).
+
+## How the page moves
+
+- `src/air/` paints the background with WebGL: the colours of his race suit melting into each other, and the airflow. Slow computers get a softer picture, very slow ones only the colours.
+- `src/components/Clock.jsx` turns the digits, the photos and the time line while you scroll. The air is choppy at 9:53 and calms down towards eight hours.
+- `src/scroll.js` makes mouse-wheel scrolling soft. Touch screens keep their own scrolling.
+- Visitors who ask their device for less motion get a still background and no gliding.
 
 ## Presenting it
 
-The right and left arrow keys step through the page like slides, one race at a time in the clock.
+The right and left arrow keys glide through the page like slides, one race at a time in the clock.
 In full screen a presentation clicker works as well (Page Up and Page Down).
+
+## Fonts
+
+Google Sans Flex in two cuts, a wide slanted one for headlines ("Flow") and an upright one for text ("Sans"). Open Font License, see `src/fonts/OFL.txt`.
 
 ## Custom domain
 

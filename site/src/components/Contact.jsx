@@ -16,16 +16,20 @@ export default function Contact({ t }) {
   }
 
   return (
-    <section className="contact" id="contact" data-stop>
+    <section className="contact" id="contact" data-stop data-air="yellow 0, white 42vh, white 47vh, blue 86vh, blue 1" data-wind=".9">
       <div className="contact-direct">
+        <div data-quiet>
         <h2>{c.heading}</h2>
-        <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
-        <p><a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a></p>
-        <p><a href={`https://www.instagram.com/${CONTACT.instagram}/`} target="_blank" rel="noopener">Instagram @{CONTACT.instagram}</a></p>
-        <p>{c.place}</p>
+        <ul>
+          <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+          <li><a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a></li>
+          <li><a href={`https://www.instagram.com/${CONTACT.instagram}/`} target="_blank" rel="noopener">Instagram @{CONTACT.instagram}</a></li>
+          <li>{c.place}</li>
+        </ul>
+        </div>
       </div>
 
-      <form onSubmit={submit}>
+      <form onSubmit={submit} data-quiet>
         <fieldset>
           <legend>{c.topicLabel}</legend>
           <div className="topics">
@@ -45,6 +49,13 @@ export default function Contact({ t }) {
           <span>{c.hint}</span>
         </div>
       </form>
+
+      <footer className="footer" data-quiet>
+        <p>© 2026 Danyil Odynets</p>
+        <p>{t.footer.study}</p>
+        <p>{t.footer.photo}</p>
+        <a href="#top">{t.footer.top}</a>
+      </footer>
     </section>
   )
 }
