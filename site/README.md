@@ -16,7 +16,16 @@ npm run build    # outputs dist/
 npm run preview  # serves the built site
 ```
 
-Every push to `main` goes live through Vercel.
+## Going live
+
+The Vercel project `danyil` is deployed from the command line. Pushing to `main` alone does not change the live site.
+
+```bash
+git pull
+vercel --prod    # in the repo folder
+```
+
+To make every push go live by itself, connect the project to this repo in Vercel (Project, Settings, Git) and set the Root Directory to `site`.
 
 ## Where to edit
 
