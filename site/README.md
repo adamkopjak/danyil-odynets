@@ -1,46 +1,43 @@
-# Danyil Odynets — Portfolio
+# Danyil Odynets
 
-React port of the Claude Design handoff. Built with Vite.
+Sponsor site for Danyil Odynets, professional triathlete. React and Vite, hosted on Vercel.
+
+- English: `/`
+- German: `/de/`
+
+Both pages run the same app. The `lang` on `index.html` and `de/index.html` decides which copy loads.
 
 ## Local dev
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:5173 and http://localhost:5173/de/
 npm run build    # outputs dist/
-npm run preview  # serves the built bundle
+npm run preview  # serves the built site
 ```
 
-## Deploy to Vercel
+Every push to `main` goes live through Vercel.
 
-Vercel auto-detects Vite — no config file needed.
+## Where to edit
 
-### Option A — CLI (fastest)
+| What | Where |
+| --- | --- |
+| All text, English and German | `src/content/en.js`, `src/content/de.js` (keep the keys identical) |
+| Race times, results list, 2027 goals, email, phone | `src/content/races.js` |
+| Photos | `src/photos/` (WebP, race photos are 4:5) |
+| Page titles, descriptions, link previews | `index.html`, `de/index.html`, `public/share.jpg`, `public/share-de.jpg` |
+| Look | `src/styles.css`, colours at the top |
 
-```bash
-npm i -g vercel
-cd site
-vercel        # follow prompts: link to your account, accept defaults
-vercel --prod # promote to production once you're happy
-```
+### After a new race
 
-### Option B — Git + dashboard
+1. Add it to the top of `RESULTS` in `src/content/races.js`, and to `rows` in both language files.
+2. If it is a new personal best, add it to `BESTS` too, and to `clock.steps` in both language files. The race clock and the time scale pick it up by themselves. Update `hero.time`, `hero.timeNote` and the share images.
 
-1. `git init && git add . && git commit -m "init"` in this directory (or one level up).
-2. Push to a new GitHub repo.
-3. On https://vercel.com → "Add New Project" → import the repo.
-4. If the repo root is one level up, set **Root Directory** to `site`.
-5. Framework preset: **Vite** (auto-detected). Build command `npm run build`, output `dist` — all defaults.
-6. Deploy.
+## Presenting it
+
+The right and left arrow keys step through the page like slides, one race at a time in the clock.
+In full screen a presentation clicker works as well (Page Up and Page Down).
 
 ## Custom domain
 
-Once deployed: Vercel → Project → Settings → Domains → add your domain and follow the DNS instructions.
-
-## Where to edit content
-
-All copy and data lives at the top of [`src/App.jsx`](src/App.jsx) in the `PALMARES`, `GOALS`, `SEASON`, `PARTNERS`, `GALLERY`, and `FUNDING` arrays. Styles are in [`src/styles.css`](src/styles.css).
-
-Assets (images, logos) live in [`public/assets/`](public/assets/) — referenced by absolute paths like `/assets/hero-tt.png`.
-
-Palette is set on `<html>` in [`index.html`](index.html) via `data-palette="rust"`. Available options defined in CSS: `noir` (default), `cream`, `ocean`, `rust`.
+Vercel, Project, Settings, Domains. Then replace `https://danyil-two.vercel.app` in `index.html` and `de/index.html`.
