@@ -115,7 +115,7 @@ h3 { font: 600 clamp(24px, 2vw, 36px)/1.1 var(--flow); letter-spacing: -.02em; }
 .hero-man { position: absolute; inset: 0; mask-image: linear-gradient(#000 82%, transparent 98%); }
 .hero-man img {
   position: absolute; left: 50%; top: 10svh;
-  height: calc(var(--man) * .8); width: auto; max-width: none;
+  height: max(calc(var(--man) * .8), 90svh); width: auto; max-width: none; /* always long enough to fade out before it ends */
   transform: translateX(-50%);
 }
 .hero-text {
@@ -169,7 +169,7 @@ h3 { font: 600 clamp(24px, 2vw, 36px)/1.1 var(--flow); letter-spacing: -.02em; }
 .clock-wheel > * { grid-area: 1 / 1; will-change: transform; backface-visibility: hidden; }
 .clock-wheel .soft { height: min(64svh, 38.5vw); aspect-ratio: 4 / 5; object-fit: cover; }
 .clock-runner { height: min(77svh, 48vw); width: auto; max-width: none; mask-image: linear-gradient(#000 80%, transparent 98%); }
-.clock-cta { grid-area: races; justify-self: end; align-self: start; z-index: 1; opacity: 0; visibility: hidden; }
+.clock-cta { grid-area: races; justify-self: end; align-self: start; z-index: 1; margin-top: calc(clamp(27px, 2.9vw, 58px) * 1.1 - 3em); /* ends level with the race name, so the text below stays free */ opacity: 0; visibility: hidden; }
 
 .line { --swing: 26px; grid-area: line; position: relative; height: 104px; margin-top: 2.4svh; }
 .line svg { position: absolute; left: 0; top: 8px; width: 100%; height: calc(var(--swing) * 2); overflow: visible; fill: none; stroke-linecap: round; }
@@ -346,7 +346,7 @@ h3 { font: 600 clamp(24px, 2vw, 36px)/1.1 var(--flow); letter-spacing: -.02em; }
   .clock-races { min-height: calc(clamp(22px, 6.2vw, 50px) * 1.1 + var(--lead) * 1.45 * 3 + .9em); }
   .clock-name { font-size: clamp(16px, 5.4vw, 50px); }
   .clock-note { line-height: 1.4; margin-top: .25em; }
-  .clock-cta { grid-area: wheel; align-self: end; margin-bottom: 10px; z-index: 3; }
+  .clock-cta { grid-area: wheel; align-self: end; margin-block: 0 10px; z-index: 3; }
   .line { --swing: 17px; height: 84px; margin-top: 1svh; }
   .line-dot { pointer-events: none; }
   .line-dot::before { inset: 11px; }
