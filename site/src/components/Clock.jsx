@@ -84,10 +84,8 @@ export default function Clock({ t }) {
       const area = wheel.current.getBoundingClientRect()
       size = {
         stage: home.height,
-        area: { w: area.width, upright: area.bottom - home.top < home.height * 0.72 },
-        photos: [...wheel.current.children].map((el) => ({
-          x: area.left - home.left + area.width / 2, y: area.top - home.top + area.height / 2, w: el.offsetWidth, h: el.offsetHeight,
-        })),
+        area: { w: area.width, upright: area.width > home.width * 0.6 },
+        photos: [...wheel.current.children].map((el) => ({ x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2, w: el.offsetWidth, h: el.offsetHeight })),
         heads: [...heads.current.children].map((el) => box(words(el))),
         digits: box(reels.current.getBoundingClientRect()),
         line: box(line.current.getBoundingClientRect()),
@@ -215,8 +213,8 @@ export default function Clock({ t }) {
         </div>
 
         <div className="clock-wheel" ref={wheel} aria-hidden="true">
-          {BESTS.map((best) => <img key={best.id} className="soft" src={best.img} alt="" decoding="async" />)}
-          <img className="clock-runner" src={running} width="417" height="1021" alt="" />
+          {BESTS.map((best) => <img key={best.id} className="soft" src={best.img} alt="" decoding="async" fetchPriority="low" />)}
+          <img className="clock-runner" src={running} width="417" height="1021" alt="" decoding="async" fetchPriority="low" />
         </div>
 
         <div className="clock-digits" ref={reels} aria-hidden="true">

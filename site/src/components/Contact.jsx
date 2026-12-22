@@ -16,8 +16,8 @@ export default function Contact({ t }) {
   }
 
   return (
-    <section className="contact" id="contact" data-stop data-air="yellow 0, white 42vh, white 47vh, blue 86vh, blue 1" data-wind=".9">
-      <div className="contact-direct">
+    <section className="contact" id="contact" data-stop data-air="yellow 0, blue 1" data-wind=".9">
+      <div className="contact-direct" data-air="white .62, white 1">
         <div data-quiet>
         <h2>{c.heading}</h2>
         <ul>
@@ -29,7 +29,7 @@ export default function Contact({ t }) {
         </div>
       </div>
 
-      <form onSubmit={submit} data-quiet>
+      <form onSubmit={submit} data-quiet data-air="blue 0, blue 1">
         <fieldset>
           <legend>{c.topicLabel}</legend>
           <div className="topics">

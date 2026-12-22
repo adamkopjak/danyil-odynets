@@ -295,15 +295,15 @@ h3 { font: 600 clamp(24px, 2vw, 36px)/1.1 var(--flow); letter-spacing: -.02em; }
 .topics span:hover { background: rgb(255 255 255 / .28); }
 .topics input:checked + span { background: var(--yellow); color: var(--black); }
 .topics input:focus-visible + span { outline: 3px solid var(--white); outline-offset: 3px; }
-.field input, .field textarea { display: block; width: 100%; margin-top: .5em; padding: .85em 1.3em; border: 0; border-radius: 32px; background: var(--white); color: var(--black); resize: vertical; }
+.field input, .field textarea { display: block; width: 100%; font-size: max(16px, 1em); margin-top: .5em; padding: .85em 1.3em; border: 0; border-radius: 32px; background: var(--white); color: var(--black); resize: vertical; }
 .field input:focus-visible, .field textarea:focus-visible { outline-color: var(--yellow); outline-offset: 0; }
 .send { display: flex; flex-wrap: wrap; align-items: center; gap: .8em 1.6em; }
 
 .footer { display: flex; flex-wrap: wrap; gap: .4em clamp(20px, 3vw, 56px); padding: calc(var(--gap) * .8) 0 2.2em; font-size: 15px; }
 .footer a { margin-left: auto; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 
-/* ---------- tablet and phone ---------- */
-@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+/* ---------- all touch-sized screens: menu button, larger links ---------- */
+@media (max-width: 860px), (max-aspect-ratio: 1/1), (max-height: 499px) {
   .header { inset-inline: 10px; padding: 6px 6px 6px 18px; }
   .header-nav { display: none; }
   .header-lang { margin-left: auto; }
@@ -315,6 +315,17 @@ h3 { font: 600 clamp(24px, 2vw, 36px)/1.1 var(--flow); letter-spacing: -.02em; }
   .is-open .header-nav { display: grid; order: 3; width: 100%; gap: 0; padding: 10px 0 16px; font: 600 31px/1.2 var(--flow); letter-spacing: -.03em; }
   .is-open .header-nav a { padding: 8px 0; }
 
+  /* enough room for a thumb */
+  .header-name { padding-block: 13px; }
+  .contact-direct ul { line-height: 1.4; }
+  .contact-direct li { padding-block: .1em; }
+  .contact-direct li a { display: inline-block; padding-block: .42em; }
+  .partner-logo .link { padding-block: .5em; }
+  .footer a { padding-block: .75em; margin-block: -.75em; }
+}
+
+/* ---------- upright phones and tablets ---------- */
+@media (max-aspect-ratio: 1/1), (max-width: 860px) and (min-height: 500px) {
   .hero { --man: min(56svh, 118vw); }
   .hero-name { top: 84px; font-size: 21.4vw; }
   .hero-man { bottom: auto; height: 72svh; mask-image: linear-gradient(#000 74%, transparent 96%); }
@@ -330,10 +341,10 @@ h3 { font: 600 clamp(24px, 2vw, 36px)/1.1 var(--flow); letter-spacing: -.02em; }
   }
   .clock-heads > * { font-size: clamp(23px, 6.4vw, 44px); }
   .clock-digits { font-size: min(23vw, 20svh); margin-block: 1svh .4svh; }
-  .clock-wheel .soft { height: min(38svh, 100vw); }
-  .clock-runner { height: 45svh; }
+  .clock-wheel .soft { height: min(38svh, 100vw, 100% - 24px); }
+  .clock-runner { height: min(45svh, 100% + 36px); justify-self: start; margin-left: 5vw; }
   .clock-races { min-height: calc(clamp(22px, 6.2vw, 50px) * 1.1 + var(--lead) * 1.45 * 3 + .9em); }
-  .clock-name { font-size: clamp(20px, 5.8vw, 50px); }
+  .clock-name { font-size: clamp(16px, 5.4vw, 50px); }
   .clock-note { line-height: 1.4; margin-top: .25em; }
   .clock-cta { grid-area: wheel; align-self: end; margin-bottom: 10px; z-index: 3; }
   .line { --swing: 17px; height: 84px; margin-top: 1svh; }
@@ -385,6 +396,55 @@ h3 { font: 600 clamp(24px, 2vw, 36px)/1.1 var(--flow); letter-spacing: -.02em; }
   .contact-direct { grid-template-columns: 1fr; }
   .contact-direct > div { grid-column: 1; }
   .contact form { margin-top: 34svh; }
+}
+/* small upright phones, or larger ones with the browser bars showing */
+@media (max-aspect-ratio: 1/1) and (max-height: 610px) {
+  .clock-stage { padding-block: 16px 6px; }
+  .clock-heads > * { font-size: 21px; }
+  .clock-races { min-height: 94px; }
+  .clock-note { font-size: 16px; line-height: 1.32; }
+  .line { --swing: 13px; height: 70px; }
+  .line-eight { font-size: 14px; transform: translate(-72%, -37px); }
+  .line-year { top: calc(var(--swing) * 2 + 18px); }
+}
+/* phones held sideways */
+@media (max-height: 499px) and (min-aspect-ratio: 1/1) {
+  :root { --h2: clamp(28px, 4.2vw, 42px); --lead: 16px; --body: 15px; --gap: 76px; --round: 30px; }
+  .is-open .header-nav { display: flex; justify-content: space-between; padding: 6px 12px 10px 0; font-size: 21px; }
+
+  .hero-name { top: 54px; font-size: min(20vw, 36svh); }
+  .hero-man img { top: 46px; }
+  .hero-text { grid-template-columns: 34vw 33vw; padding-bottom: 14px; }
+  .hero-title { font-size: clamp(20px, 6.2svh, 28px); }
+  .hero-time { font-size: clamp(36px, 12svh, 52px); }
+  .hero-title + p, .hero-time + p { margin-top: .5em; font-size: 14px; line-height: 1.38; }
+  .hero .button { margin-top: 9px; padding: .72em 1.4em .76em; }
+
+  .clock-stage { min-height: 0; padding-block: 15px 5px; }
+  .clock-heads > * { max-width: none; font-size: 19px; }
+  .clock-digits { font-size: min(14.4vw, 31svh); }
+  .clock-races { min-height: 66px; }
+  .clock-name { font-size: 21px; }
+  .clock-note { margin-top: .15em; font-size: 15px; line-height: 1.35; }
+  .clock-wheel .soft { height: min(62svh, 36vw); }
+  .line { --swing: 11px; height: 60px; margin-top: 4px; }
+  .line-now { width: 22px; height: 22px; margin: -11px; border-width: 4px; }
+  .line-eight { font-size: 13px; transform: translate(-50%, -34px); }
+  .line-year { top: calc(var(--swing) * 2 + 17px); font-size: 12px; }
+
+  .clock-cta { grid-area: heads; margin-top: -3px; padding: .66em 1.3em .7em; }
+
+  .splits { gap: 1em 18px; margin-top: 1.5em; }
+  .splits dt span { display: block; }
+  .splits dt i { display: none; }
+  .splits small { max-width: 9em; }
+  .quote blockquote { font-size: 23px; }
+}
+@media (max-height: 499px) and (min-aspect-ratio: 1/1) and (max-width: 700px) {
+  .hero-time + p { display: none; }
+  .hero .button { white-space: nowrap; }
+  .hero-text { grid-template-columns: 37vw 34vw; }
+  .clock-note { font-size: 14px; }
 }
 @media (max-width: 520px) {
   .line-year { font-size: 13px; }

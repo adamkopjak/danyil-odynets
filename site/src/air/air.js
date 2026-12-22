@@ -3,7 +3,7 @@
 // Drawn by the graphics chip (shader.js), so scrolling stays light.
 // Sections say what they need in the markup:
 //   data-air="yellow 0, white .5, blue 1"   colours at a share of the section's height ("120vh" also works)
-//   data-air-tall                            the same for upright screens, if they need other values
+//   data-air-tall, data-air-low              the same for upright screens and for phones held sideways, if they need other values
 //   data-wind="1"                            how visible the streamlines are there
 //   data-quiet                               text: the lines fade out behind it
 import { BOTTOM, COLUMNS, LEVEL, TOP, VORTICES } from './silhouette'
@@ -66,7 +66,7 @@ let stops = [], winds = [], texts = [], man = null
 let frame = 0, born = 0, solved = 0, last = 0, dirty = true, calm = false, scrolled = -1
 // Sharpness of the picture. Slow computers get fewer pixels, very slow ones no lines, so the page always scrolls smoothly.
 const STEPS = [1.5, 1, 0.7, 0.5]
-let step = 0, lines = true, pace = 16, before = 0, counted = 0, settled = false, beat = 0, drew = false
+let step = 0, lines = true, pace = 16, before = 0, counted = 0, settled = false, beat = 0, drew = false, awake = 0
 export const air = {
   shapes: [], // ellipses the air flows around right now, in screen pixels: { x, y, a, b }
   quiet: [], // boxes with text on a pinned screen, in screen pixels: { x, y, a, b } like the shapes. The lines fade out behind them.
@@ -84,7 +84,7 @@ export function measure() {
   stops = []
   document.querySelectorAll('[data-air]').forEach((el) => {
     const box = el.getBoundingClientRect()
-    const plan = (W < H && el.dataset.airTall) || el.dataset.air
+    const plan = (W < H && el.dataset.airTall) || (screen < 500 && W > H && el.dataset.airLow) || el.dataset.air
     plan.split(',').forEach((part) => {
       const [name, where] = part.trim().split(/\s+/)
       stops.push([box.top + y0 + (where.endsWith('vh') ? (parseFloat(where) / 100) * screen : parseFloat(where) * box.height), TONES[name]])
@@ -223,8 +223,9 @@ function loop(now) {
   beat = now
   drew = false
   const top = window.scrollY
+  if (top !== scrolled || dirty) awake = now + 400 // a few more pictures after every change, because Safari sometimes drops the last one
   // 60 pictures a second are plenty while nobody scrolls, also on faster screens
-  if (top === scrolled && !dirty && (calm || !gl || now - last < 15 || still(top))) return
+  else if (now - last < 15 || (now > awake && (calm || !gl || still(top)))) return
   draw(now)
   drew = Boolean(gl)
   last = now

@@ -22,7 +22,7 @@ export default function Photos({ t }) {
   const waves = useRef(null)
 
   useEffect(() => {
-    const swipe = window.matchMedia('(max-width: 860px), (max-aspect-ratio: 1/1)')
+    const swipe = window.matchMedia('(max-aspect-ratio: 1/1), (max-width: 860px) and (min-height: 500px)') // the same as in styles.css
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
     let travel = 0
