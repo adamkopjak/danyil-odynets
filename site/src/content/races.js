@@ -50,4 +50,7 @@ export const CONTACT = {
   email: 'danilodynets@gmail.com',
   phone: '+43 677 62879125',
   instagram: 'danyilodynets',
+  // Access key from web3forms.com, sent to Danyil's email. It is public, not a secret.
+  // With a key the form sends straight to his inbox, without one it opens the visitor's mail app.
+  formKey: '',
 }

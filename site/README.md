@@ -34,6 +34,7 @@ vercel --prod
 | All text, English and German | `src/content/en.js`, `src/content/de.js` (keep the keys identical) |
 | Race times, results list, 2027 goals, email, phone | `src/content/races.js` |
 | Photos | `src/photos/` (WebP, race photos are 4:5) |
+| Contact form | `formKey` in `src/content/races.js`. With a key from web3forms.com messages go straight to Danyil's inbox, without one the form opens the visitor's mail app |
 | Page titles, descriptions, link previews | `index.html`, `de/index.html`, `public/share.jpg`, `public/share-de.jpg` |
 | Look | `src/styles.css`, colours at the top |
 | Background | `data-air`, `data-wind` and `data-quiet` on the sections, explained in `src/air/air.js` |

@@ -298,6 +298,13 @@ h3 { font: 600 clamp(24px, 2vw, 36px)/1.1 var(--flow); letter-spacing: -.02em; }
 .field input, .field textarea { display: block; width: 100%; font-size: max(16px, 1em); margin-top: .5em; padding: .85em 1.3em; border: 0; border-radius: 32px; background: var(--white); color: var(--black); resize: vertical; }
 .field input:focus-visible, .field textarea:focus-visible { outline-color: var(--yellow); outline-offset: 0; }
 .send { display: flex; flex-wrap: wrap; align-items: center; gap: .8em 1.6em; }
+.send .button:disabled { opacity: .7; cursor: default; transform: none; }
+.sent { min-height: 6.6em; outline: 0; }
+.sent-title { font: 600 clamp(24px, 2.4vw, 40px)/1.15 var(--flow); letter-spacing: -.03em; }
+.sent-title + p { margin-top: .4em; }
+.sent-ways { display: flex; flex-wrap: wrap; gap: 10px; margin-top: .8em; }
+.button-soft { padding: .68em 1.35em .72em; background: rgb(255 255 255 / .16); color: var(--white); font-weight: 400; }
+.button-soft:hover { background: var(--yellow); color: var(--black); }
 
 .footer { display: flex; flex-wrap: wrap; gap: .4em clamp(20px, 3vw, 56px); padding: calc(var(--gap) * .8) 0 2.2em; font-size: 15px; }
 .footer a { margin-left: auto; text-underline-offset: .22em; text-decoration-thickness: 1px; }
