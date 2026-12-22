@@ -14,9 +14,9 @@ export default function Hero({ t }) {
           <p>{t.hero.lead}</p>
           <a className="button button-yellow" href="#partner">{t.hero.cta}</a>
         </div>
-        <div className="hero-best" data-quiet>
-          <p className="hero-time">{t.hero.time}</p>
-          <p>{t.hero.timeNote}</p>
+        <div className="hero-goal" data-quiet>
+          <p className="hero-title">{t.hero.goal[0]} <span>{t.hero.goal[1]}</span></p>
+          <p>{t.hero.goalNote}</p>
         </div>
       </div>
     </section>

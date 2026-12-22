@@ -6,7 +6,7 @@ import useStops from './useStops'
 import Air from './air/Air'
 import Header from './components/Header'
 import Hero from './components/Hero'
-import Clock from './components/Clock'
+import Journey from './components/Journey'
 import Title from './components/Title'
 import Story from './components/Story'
 import Photos from './components/Photos'
@@ -28,7 +28,7 @@ export default function App({ lang }) {
       <Header t={t} />
       <main id="main">
         <Hero t={t} />
-        <Clock t={t} />
+        <Journey t={t} />
         <Title t={t} />
         <Story t={t} />
         <Photos t={t} />

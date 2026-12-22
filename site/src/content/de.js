@@ -1,6 +1,6 @@
 export default {
   lang: 'de',
-  nav: { times: 'Bestzeiten', story: 'Geschichte', results: 'Ergebnisse', partner: 'Partner', contact: 'Kontakt' },
+  nav: { path: 'Mein Weg', story: 'Geschichte', results: 'Ergebnisse', partner: 'Partner', contact: 'Kontakt' },
   skip: 'Zum Inhalt springen',
   langLabel: 'Sprache',
 
@@ -8,37 +8,31 @@ export default {
     title: 'U24-Ironman-Weltmeister 2025',
     lead: 'Ich bin Danyil, Profi-Triathlet aus Kyjiw. In Linz lebe, studiere und trainiere ich.',
     cta: 'Partner werden für 2027',
-    time: '8:09:02',
-    timeNote: 'Meine Bestzeit über 3,8 km Schwimmen, 180 km Radfahren und 42,2 km Laufen. Aufgestellt im September 2026 bei der Challenge Almere-Amsterdam.',
+    goal: ['Nächstes Ziel:', 'Weltelite'],
+    goalNote: 'Ich entwickle mich Jahr für Jahr weiter. In den nächsten zwei Jahren will ich dort ankommen.',
     alt: 'Danyil Odynets lächelt im Ziel im blau-gelben Rennanzug der Ukraine und hält seine Medaille',
   },
 
-  clock: {
-    heading: '1 Stunde 44 Minuten schneller in vier Jahren',
-    goalsHeading: 'Nächste Saison',
-    axis: 'Meine Bestzeiten auf einer Zeitskala, von 9:53 im Jahr 2022 bis zu den Zielen für 2027',
+  journey: {
+    heading: 'In drei Jahren zum U24-Weltmeister',
+    goalHeading: 'Die nächsten zwei Jahre',
+    axis: 'Mein Weg vom ersten Ironman 2022 bis zum Ziel Weltelite 2028',
+    goal: 'Weltelite',
     cta: 'Helfen Sie mir dabei',
     steps: {
-      barcelona2022: { race: 'Ironman Barcelona', when: 'Oktober 2022', note: 'Mein erster Ironman.' },
-      klagenfurt2024: { race: 'Ironman Klagenfurt', when: 'Juni 2024', note: 'Dritter in der U24.' },
-      frankfurt2024: { race: 'Ironman Frankfurt', when: 'August 2024', note: 'Zum ersten Mal unter neun Stunden.' },
-      frankfurt2025: { race: 'Ironman Frankfurt', when: 'Juni 2025', note: 'Europameister in der U24.' },
-      klagenfurt2026: { race: 'Ironman Klagenfurt', when: 'Juni 2026', note: 'Mein erster Ironman als Profi.' },
-      kalmar2026: { race: 'Ironman Kalmar', when: 'August 2026', note: 'Bestzeit, obwohl mich ein Defekt fünf Minuten gekostet hat.' },
-      almere2026: { race: 'Challenge Almere-Amsterdam', when: 'September 2026', note: 'Mit dem schnellsten Marathon meiner Karriere, 2:46:54.' },
-      sub8: { race: 'Unter acht Stunden', when: 'Hauptziel 2027', note: '2026 wurde ich um 25:47 Minuten schneller. Bis acht Stunden fehlen noch 9:02 Minuten.' },
-      dream: { race: 'Ein Ironman in 7:4X', when: 'Traumziel', note: 'Mindestens 19 Minuten schneller als heute.' },
+      barcelona2022: { title: 'Erster Ironman', when: 'Oktober 2022', note: 'Ironman Barcelona, im Jahr meiner Flucht aus Kyjiw.' },
+      nice2023: { title: 'Zwölfter der Welt, U24', when: 'September 2023', note: 'Bei meiner ersten Ironman-Weltmeisterschaft in Nizza.' },
+      frankfurt2024: { title: 'Dritter in Europa, U24', when: 'August 2024', note: 'Bei der Ironman-Europameisterschaft in Frankfurt.' },
+      titles2025: { title: 'U24-Europa- und Weltmeister', when: 'Sommer 2025', note: 'Zwei Titel in elf Wochen, in Frankfurt und in Nizza.' },
+      kalmar2026: { title: 'Erste Saison als Profi', when: 'August 2026', note: 'Ironman Kalmar, Bestzeit trotz eines Defekts.' },
+      almere2026: { title: 'Mein bisher bestes Rennen', when: 'September 2026', note: 'Challenge Almere-Amsterdam, Bestzeit 8:09:02 mit dem schnellsten Marathon meiner Karriere.' },
+      elite: { title: 'Weltelite', when: 'Mein Ziel', note: 'Ich will mich weiterentwickeln und in den nächsten zwei Jahren die Weltelite erreichen, damit ich sichtbar werde und Preisgeld verdiene.' },
     },
   },
 
   title: {
-    heading: 'Weltmeister mit 39 Sekunden Vorsprung',
-    text: 'Nizza, 14. September 2025. 1,6 Kilometer vor dem Ziel war ich noch Zweiter. Dann griff ich an, übernahm die Führung und gewann bei der Ironman-Weltmeisterschaft den U24-Titel in 9:09:42.',
-    splits: [
-      { label: 'Schwimmen', distance: '3,8 km', time: '59:02' },
-      { label: 'Radfahren', distance: '180 km', time: '5:15:41' },
-      { label: 'Laufen', distance: '42,2 km', time: '2:49:02', note: 'Schnellster Marathon der U24' },
-    ],
+    heading: 'Weltmeister durch einen späten Angriff',
+    text: 'Nizza, 14. September 2025. 1,6 Kilometer vor dem Ziel war ich noch Zweiter. Dann griff ich an, übernahm die Führung und holte bei der Ironman-Weltmeisterschaft den U24-Titel, mit 39 Sekunden Vorsprung. Niemand in der U24 lief an diesem Tag einen schnelleren Marathon.',
     alt: 'Danyil Odynets läuft in Nizza unter dem Bogen der Ironman-Weltmeisterschaft ins Ziel, sein Name steht ganz oben auf der Anzeige',
   },
 
@@ -49,7 +43,7 @@ export default {
       'Die JKU Linz gab mir einen Studienplatz, ein Stipendium und ein Dach über dem Kopf. Heute stehe ich kurz vor dem Abschluss meines Masterstudiums Strategisches Management.',
       'Meinen Sport habe ich selbst finanziert, mit Stipendien und Schichten in einem Laufgeschäft in Linz. 2026 war meine erste Saison als Profi.',
     ],
-    alt: 'Danyil Odynets läuft mit der ukrainischen Fahne in der Hand an jubelnden Zuschauern vorbei, Ironman-Weltmeisterschaft Nizza 2023',
+    alt: 'Danyil Odynets reißt im Ziel des Ironman Klagenfurt 2024 die Fäuste hoch, über ihm steht sein Name mit dem Kürzel UKR',
   },
 
   quote: {
@@ -90,7 +84,7 @@ export default {
 
   partner: {
     heading: 'Hier ist Platz für Ihr Logo',
-    text: 'Ich suche Unternehmen, die 2027 mit mir die acht Stunden knacken wollen. Geben Sie Ihren Namen ein und sehen Sie ihn auf dem Rennanzug.',
+    text: 'Ich suche Unternehmen, die mich auf dem Weg in die Weltelite begleiten. Je weiter ich komme, desto sichtbarer wird auch Ihr Name. Geben Sie ihn ein und sehen Sie ihn auf dem Rennanzug.',
     inputLabel: 'Ihr Unternehmen',
     placeholder: 'Firmenname',
     upload: 'Stattdessen Logo verwenden',

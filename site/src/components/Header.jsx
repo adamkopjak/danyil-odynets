@@ -18,7 +18,7 @@ export default function Header({ t }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const links = ['times', 'story', 'results', 'partner', 'contact']
+  const links = ['path', 'story', 'results', 'partner', 'contact']
   return (
     <header className={`header is-${state}${open ? ' is-open' : ''}`}>
       <a className="header-name" href="#top">Danyil Odynets</a>
