@@ -22,7 +22,8 @@ The Vercel project `danyil` is deployed from the command line. Pushing to `main`
 
 ```bash
 git pull
-vercel --prod    # in the repo folder
+cd site           # the repo folder itself has no package.json, the build fails there
+vercel --prod
 ```
 
 To make every push go live by itself, connect the project to this repo in Vercel (Project, Settings, Git) and set the Root Directory to `site`.
